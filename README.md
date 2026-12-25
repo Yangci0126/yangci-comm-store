@@ -6,6 +6,12 @@
 
 前端是 React + Vite + TypeScript，可托管在 GitHub Pages；后端由 Supabase 提供认证、Postgres 数据、Realtime 与头像 Storage。另有一个纯浏览器的本地演示后端，方便不配置云端就完整体验。
 
+## 在线体验
+
+**<https://yangci0126.github.io/yangci-comm-store/>**
+
+已部署到 GitHub Pages，生产后端位于独立的 Supabase 项目 `yangci-comm-store`。这里不是本地演示版：请使用自己的邮箱注册，并查收 Supabase 发出的验证邮件。
+
 ## 预览
 
 以下截图来自本地演示模式（`pnpm dev:demo` 构建）。截图中的“本地演示”标记只属于演示后端，线上构建不会出现。
@@ -228,6 +234,7 @@ GitHub Actions 的 **Check** workflow 只跑 `typecheck`、`test` 与 `build:dem
 - 客户端角色可以读取自己参与的 `public.messages` 行（信封），但不能直接插入/更新/删除；正文和丢失计划不在该表中。
 - 登录、邮箱确认、密码重置由 Supabase Auth 负责；前端从不持有 `service_role` key。
 - 本地演示模式的密码哈希只是为避免明文落在浏览器存储里，不构成生产级安全措施。
+- 线上已用临时测试账号完成登录、引导、UID 加好友、Realtime 密封信封、互联网信 3 秒送达与刷新后持久化的双账号冒烟；测试账号已清理。实际邮箱确认与密码重置链接仍取决于 Supabase 项目的邮件服务，正式使用建议配置自有 SMTP。
 
 ## 已知边界
 
@@ -236,7 +243,7 @@ GitHub Actions 的 **Check** workflow 只跑 `typecheck`、`test` 与 `build:dem
 - 跨城距离是城市中心间的直线距离，同城为 10 km 占位；都不是导航距离。
 - 消息送达后没有浏览器 Push，需要用户再次打开页面查看；在途状态在重新打开时会正确结算。
 - 生产 Supabase 项目、SMTP、自定义域名与 GitHub 仓库需要部署者账号授权；仓库本身不包含也不需要任何私有密钥。
-- 部署到 GitHub 与 Supabase 的云端项目不由测试套件自动创建；请按上文章节一次性配置。`SUPABASE` 服务端部分已经通过嵌入式 Postgres 测试验证，但真实云端邮件链路/RLS 策略仍需在目标项目中做一次冒烟确认。
+- 仓库里的自动化测试不依赖线上项目，也不会操作真实用户数据；部署时通过 GitHub Actions Secrets 注入 Supabase 客户端配置。云端项目由部署者按上文章节一次性创建并迁移。
 
 ## 许可与致谢
 
